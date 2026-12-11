@@ -16,6 +16,7 @@ function inscription()
     $stmt = mysqli_prepare($mysqli, $sql);
     mysqli_stmt_execute($stmt);
     $resultats = mysqli_stmt_get_result($stmt);
+    $resultats = $resultats['id'];
 
     $sql = "INSERT INTO `sinscire`(`id`, `id_1`) VALUES" . $resultats . "," . $event;
     $stmt = mysqli_prepare($mysqli, $sql);
