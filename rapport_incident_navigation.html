@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport d'incident - Structure HTML de la navigation</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: #202a25;
+            background: #e8ece9;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            line-height: 1.48;
+        }
+
+        .page {
+            position: relative;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 12mm auto;
+            padding: 17mm 18mm 20mm;
+            background: #fff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            break-after: page;
+            page-break-after: always;
+        }
+
+        .page:last-child {
+            break-after: auto;
+            page-break-after: auto;
+        }
+
+        h1, h2, h3 {
+            color: #173c2b;
+            line-height: 1.2;
+        }
+
+        h1 {
+            margin: 0 0 12mm;
+            font-size: 27pt;
+        }
+
+        h2 {
+            margin: 0 0 8mm;
+            font-size: 21pt;
+        }
+
+        h3 {
+            margin: 7mm 0 2mm;
+            font-size: 13pt;
+        }
+
+        p {
+            margin: 0 0 4mm;
+        }
+
+        ul, ol {
+            padding-left: 7mm;
+        }
+
+        li {
+            margin-bottom: 2mm;
+        }
+
+        .kicker {
+            color: #547363;
+            font-size: 10pt;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .meta, .note {
+            padding: 4mm;
+            border-left: 3px solid #5b8b70;
+            background: #f0f5f1;
+        }
+
+        .note {
+            margin-top: 5mm;
+        }
+
+        pre {
+            overflow-wrap: anywhere;
+            padding: 4mm;
+            border: 1px solid #d5dfd8;
+            background: #f5f7f5;
+            font-size: 9pt;
+            line-height: 1.35;
+            white-space: pre-wrap;
+        }
+
+        .page-number {
+            position: absolute;
+            right: 18mm;
+            bottom: 10mm;
+            color: #64746b;
+            font-size: 9pt;
+        }
+
+        .cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .cover h1 {
+            max-width: 150mm;
+            margin-top: 12mm;
+            font-size: 32pt;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                font-size: 10.5pt;
+            }
+
+            .page {
+                width: auto;
+                min-height: 267mm;
+                margin: 0;
+                padding: 0 0 12mm;
+                box-shadow: none;
+            }
+
+            .page-number {
+                right: 0;
+                bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="page cover">
+        <p class="kicker">Rapport d'incident technique</p>
+        <h1>Structure HTML de la navigation</h1>
+        <p><strong>Projet :</strong> fraude_fiscale — site PHP de gestion d'événements</p>
+        <p><strong>Élément concerné :</strong> liste de navigation dans <code>element/nav.php</code></p>
+        <p><strong>Date du constat :</strong> 11 décembre 2026</p>
+        <p><strong>Nature :</strong> défaut de structure HTML dans la branche d'affichage administrateur</p>
+        <p><strong>Gravité estimée :</strong> faible</p>
+        <div class="meta">
+            <strong>Résumé exécutif.</strong> Les liens affichés pour un administrateur ne sont pas chacun entourés par un élément de liste <code>&lt;li&gt;</code>, alors qu'ils se trouvent dans un <code>&lt;ul&gt;</code>. Deux fermetures <code>&lt;/li&gt;</code> n'ont pas d'ouverture correspondante dans cette branche. Cela rend le balisage incohérent. Aucun incident utilisateur ou impact en production n'est confirmé par le constat du code.
+        </div>
+        <p class="page-number">Page 1 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">1 — Identification</p>
+        <h2>Objet et périmètre du rapport</h2>
+        <p>Ce document décrit un défaut précis de balisage relevé dans la navigation du projet. Il ne constitue pas un audit général du site et ne traite ni de l'authentification, ni des sessions, ni des requêtes SQL. Le périmètre est volontairement limité à la relation entre les éléments <code>&lt;ul&gt;</code> et <code>&lt;li&gt;</code> dans <code>element/nav.php</code>.</p>
+        <h3>État observé</h3>
+        <p>Les entrées Accueil, Connexion, Espace client et le bouton de thème sont déjà placés dans des éléments <code>&lt;li&gt;</code>. En revanche, les trois liens affichés lorsque la session indique un administrateur — Administration, ajout d'événement et déconnexion administrateur — sont écrits directement dans la liste. Le premier et le troisième sont suivis d'une fermeture <code>&lt;/li&gt;</code> sans ouverture propre dans le balisage voisin.</p>
+        <h3>Source et méthode</h3>
+        <p>Le constat provient de la lecture statique du fichier présent dans l'espace de travail. Aucun journal d'incident, rapport d'utilisateur, mesure d'accessibilité automatisée ou capture d'une anomalie visuelle n'a été fourni. Il s'agit donc d'un défaut de conformité identifié dans le code, et non de la preuve qu'un incident s'est déjà produit pour les visiteurs.</p>
+        <div class="note"><strong>Statut :</strong> anomalie de code confirmée ; conséquence utilisateur effective non confirmée ; correction à valider dans le navigateur après modification.</div>
+        <p class="page-number">Page 2 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">2 — Contexte technique</p>
+        <h2>Rôle de <code>&lt;ul&gt;</code> et <code>&lt;li&gt;</code></h2>
+        <p>En HTML, <code>&lt;ul&gt;</code> désigne une liste non ordonnée. Ses entrées sont représentées par des éléments <code>&lt;li&gt;</code>. Un menu de navigation est souvent modélisé comme une liste, car il s'agit d'un ensemble d'options de navigation de même niveau.</p>
+        <p>La structure attendue est par exemple :</p>
+        <pre>&lt;ul&gt;
+  &lt;li&gt;&lt;a href="index.php"&gt;Accueil&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="page_connexion.php"&gt;Connexion&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</pre>
+        <p>Le lien reste l'élément interactif. Le <code>&lt;li&gt;</code> fournit le conteneur de l'entrée de liste. Ils ont des rôles différents : l'un permet d'aller vers une page, l'autre exprime que cette option appartient à un groupe d'éléments.</p>
+        <h3>Pourquoi cette règle importe</h3>
+        <p>Une structure cohérente aide les navigateurs à construire un arbre de documents prévisible. Elle facilite aussi l'interprétation par les technologies d'assistance, qui peuvent annoncer une liste et son nombre d'éléments. Enfin, les feuilles de style peuvent cibler proprement les entrées, par exemple avec des sélecteurs tels que <code>nav li</code>.</p>
+        <p>Les navigateurs sont conçus pour tolérer de nombreux documents imparfaits. Cette tolérance peut masquer le défaut, mais ne rend pas le balisage source cohérent ni ne garantit un rendu identique dans tous les contextes.</p>
+        <p class="page-number">Page 3 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">3 — Constat détaillé</p>
+        <h2>Défaut présent dans la branche administrateur</h2>
+        <p>Dans la version examinée de <code>element/nav.php</code>, la branche administrateur comprend notamment cette séquence :</p>
+        <pre>&lt;?php if (isset($_SESSION['is_admin']) &amp;&amp; $_SESSION['is_admin'] === true): ?&gt;
+    &lt;a href="admin.php"&gt;Administrateur&lt;/a&gt;&lt;/li&gt;
+    &lt;a href="ajout_evenement.php"&gt;Ajouter un événement&lt;/a&gt;
+    &lt;a href="deconnexion.php"&gt;Déconnexion Admin&lt;/a&gt;&lt;/li&gt;
+&lt;?php endif; ?&gt;</pre>
+        <p>Les trois ancres sont des enfants directs de <code>&lt;ul&gt;</code> dans le code source. Elles ne sont pas enveloppées dans des balises ouvrantes <code>&lt;li&gt;</code>. De plus, deux balises fermantes <code>&lt;/li&gt;</code> apparaissent sans ouverture correspondante à cet endroit.</p>
+        <h3>Éléments qui ne sont pas en cause</h3>
+        <p>Les destinations des liens ne sont pas l'objet de ce rapport. Le bouton de thème possède déjà son propre <code>&lt;li&gt;</code>. La branche non-administrateur pour le lien de déconnexion a également un élément de liste ouvrant et fermant.</p>
+        <p>Le défaut concerne donc une partie conditionnelle : il ne se manifeste dans le HTML généré que lorsque la condition administrateur est vraie. Les visiteurs non connectés et les clients ordinaires ne reçoivent pas ces trois liens d'administration dans leur rendu conditionnel.</p>
+        <div class="note">Le problème est localisé : il ne justifie pas de réécrire toute la navigation ni de modifier les contrôles d'accès.</div>
+        <p class="page-number">Page 4 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">4 — Évaluation des conséquences</p>
+        <h2>Impact potentiel et limites du constat</h2>
+        <h3>Rendu visuel</h3>
+        <p>Il est possible que les liens continuent à apparaître à l'écran. Les navigateurs tentent de réparer certaines structures HTML incorrectes lors de la construction du DOM. Le défaut ne signifie donc pas automatiquement que le menu est invisible ou inutilisable. Le rendu peut cependant dépendre des règles CSS appliquées et de la manière dont le navigateur corrige le document.</p>
+        <h3>Accessibilité et compréhension du menu</h3>
+        <p>Les lecteurs d'écran peuvent annoncer la liste de manière incomplète ou avec un nombre d'éléments qui ne correspond pas au menu attendu. Le regroupement des liens administrateur dans la liste est également moins explicite pour les outils d'analyse et les développeurs qui inspectent la page.</p>
+        <h3>Maintenance</h3>
+        <p>La présence de balises fermantes orphelines rend le code plus difficile à relire et à modifier. Une future modification conditionnelle pourrait ajouter ou enlever un élément et aggraver l'incohérence. Les règles CSS visant les éléments de liste risquent aussi de ne pas s'appliquer uniformément.</p>
+        <h3>Ce qui n'est pas établi</h3>
+        <p>Aucune preuve ne montre que ce défaut a provoqué une panne, une perte de données, un contournement de sécurité ou un incident de production. Il ne confère pas, à lui seul, de droits administrateur. Les contrôles d'accès côté serveur sont un sujet distinct.</p>
+        <p class="page-number">Page 5 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">5 — Gravité et classification</p>
+        <h2>Qualification proportionnée</h2>
+        <p>La gravité retenue est <strong>faible</strong>. Le défaut est réel et mérite correction, mais son périmètre est restreint à la structure du menu pour les administrateurs. Il n'y a pas d'indication d'interruption majeure, d'atteinte à la confidentialité, d'altération de données ou de risque physique.</p>
+        <h3>Évaluation par dimension</h3>
+        <ul>
+            <li><strong>Disponibilité :</strong> faible. Aucun arrêt du site n'est déduit du balisage seul.</li>
+            <li><strong>Intégrité :</strong> aucune incidence directe identifiée.</li>
+            <li><strong>Confidentialité :</strong> aucune incidence directe identifiée.</li>
+            <li><strong>Accessibilité :</strong> risque faible à modéré de mauvaise interprétation de la liste dans la branche administrateur.</li>
+            <li><strong>Expérience visuelle :</strong> impact possible, à vérifier selon les styles et le navigateur.</li>
+            <li><strong>Maintenabilité :</strong> impact réel mais limité ; le code est plus ambigu et plus facile à casser.</li>
+        </ul>
+        <h3>Priorité proposée</h3>
+        <p>Corriger lors d'une petite intervention de maintenance, sans urgence de gestion de crise. La simplicité de la correction rend raisonnable une résolution rapide, mais le vocabulaire d'incident ne doit pas laisser croire à une compromission ou à une panne avérée.</p>
+        <div class="note"><strong>Classification :</strong> défaut de qualité HTML / accessibilité potentielle ; sévérité faible ; portée limitée ; aucun impact en production confirmé.</div>
+        <p class="page-number">Page 6 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">6 — Cause et facteurs contributifs</p>
+        <h2>Analyse de la cause</h2>
+        <h3>Cause immédiate</h3>
+        <p>Les liens administrateur ont été ajoutés dans le bloc conditionnel PHP sans reprendre le même patron HTML que les liens déjà présents. Les balises fermantes <code>&lt;/li&gt;</code> semblent avoir été laissées après les ancres sans les balises ouvrantes correspondantes.</p>
+        <h3>Facteurs possibles</h3>
+        <p>Le mélange de HTML et de PHP conditionnel peut rendre les correspondances ouvrantes/fermantes moins visibles lors de modifications rapides. Le menu répète aussi plusieurs fois la structure d'un lien de navigation, ce qui facilite les différences de formatage entre les branches client et administrateur.</p>
+        <p>Ces facteurs sont des hypothèses basées sur le code. Il n'y a pas d'historique de modification détaillé ou d'entretien avec l'auteur permettant d'établir l'intention exacte.</p>
+        <h3>Facteurs non démontrés</h3>
+        <p>Le défaut n'est pas attribué à un outil, à un navigateur spécifique, à une erreur de déploiement ou à une mauvaise configuration du serveur. Aucun élément ne permet de conclure à un manque de tests dans le processus du projet ; on peut seulement recommander un contrôle HTML après correction.</p>
+        <p>La cause technique se résume à l'absence de conteneurs <code>&lt;li&gt;</code> dans la partie conditionnelle admin et à des fermetures qui ne correspondent pas aux balises ouvrantes. La correction peut rester locale à cette branche.</p>
+        <p class="page-number">Page 7 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">7 — Mesure corrective</p>
+        <h2>Correction recommandée</h2>
+        <p>Encadrer chacun des liens de la branche administrateur par son propre élément <code>&lt;li&gt;</code>, sans balises orphelines. Exemple pour le bloc concerné :</p>
+        <pre>&lt;?php if (isset($_SESSION['is_admin']) &amp;&amp; $_SESSION['is_admin'] === true): ?&gt;
+    &lt;li&gt;&lt;a href="admin.php"&gt;Administrateur&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="ajout_evenement.php"&gt;Ajouter un événement&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="deconnexion.php"&gt;Déconnexion Admin&lt;/a&gt;&lt;/li&gt;
+&lt;?php elseif (isset($_SESSION['id'])): ?&gt;
+    &lt;li&gt;&lt;a href="deconnexion.php"&gt;Déconnexion&lt;/a&gt;&lt;/li&gt;
+&lt;?php endif; ?&gt;</pre>
+        <p>Cette mesure conserve les conditions PHP et les destinations des liens. Elle ne modifie ni les droits, ni les sessions, ni la logique d'authentification.</p>
+        <h3>Précaution de portée</h3>
+        <p>Le changement devrait se limiter à la structure HTML de ce bloc. Il n'est pas nécessaire de déplacer les fichiers, de réécrire le menu ou d'ajouter une bibliothèque. Toute vérification ou modification distincte de sécurité doit être suivie séparément.</p>
+        <p>Après correction, inspecter la version effectivement enregistrée dans <code>element/nav.php</code> plutôt que de se fier uniquement à un extrait copié dans un éditeur.</p>
+        <p class="page-number">Page 8 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">8 — Plan de validation</p>
+        <h2>Contrôles après correction</h2>
+        <ol>
+            <li><strong>Contrôle source :</strong> vérifier que chaque enfant de premier niveau de <code>&lt;ul&gt;</code> est un <code>&lt;li&gt;</code> et que chaque ouverture possède sa fermeture.</li>
+            <li><strong>Rendu administrateur :</strong> charger une page avec une session administrateur et vérifier la présence des liens Administration, Ajouter un événement et Déconnexion Admin.</li>
+            <li><strong>Rendu client :</strong> vérifier que le lien de déconnexion client apparaît toujours pour un utilisateur connecté non administrateur.</li>
+            <li><strong>Rendu visiteur :</strong> vérifier que la navigation publique conserve ses entrées sans lien admin.</li>
+            <li><strong>Clavier :</strong> parcourir les liens et le bouton au clavier et confirmer que l'ordre de tabulation est logique.</li>
+            <li><strong>Lecteur d'écran ou inspecteur d'accessibilité :</strong> confirmer que le menu est annoncé comme une liste structurée lorsque l'outil est disponible.</li>
+            <li><strong>Régression visuelle :</strong> vérifier que les styles existants du menu n'ont pas été altérés.</li>
+        </ol>
+        <h3>Critères d'acceptation</h3>
+        <p>La correction est considérée terminée lorsque les trois liens de la branche admin sont des éléments de liste distincts, qu'aucune fermeture <code>&lt;/li&gt;</code> orpheline n'est présente, et que les trois états de navigation (visiteur, client, admin) restent cohérents.</p>
+        <p>Un validateur HTML peut compléter ces contrôles. L'absence de signalement dans un navigateur seul ne suffit pas toujours, car les navigateurs corrigent automatiquement une partie du balisage mal formé.</p>
+        <p class="page-number">Page 9 / 10</p>
+    </section>
+
+    <section class="page">
+        <p class="kicker">9 — Clôture et prévention</p>
+        <h2>Conclusion et suivi</h2>
+        <p>Le constat porte sur une anomalie HTML ciblée dans <code>element/nav.php</code> : les trois liens d'administration ne suivent pas la structure de liste utilisée ailleurs dans le menu, et deux fermetures de liste sont orphelines. La correction est simple, locale et de faible risque.</p>
+        <p>La conséquence la plus plausible concerne la cohérence du DOM, l'accessibilité de la liste et la maintenabilité. Un dysfonctionnement visible reste possible selon les styles ou le navigateur, mais il n'est pas établi par l'inspection du code seule. Aucun incident de sécurité ou de production n'est démontré.</p>
+        <h3>Actions de suivi</h3>
+        <ul>
+            <li>Appliquer la correction HTML proposée.</li>
+            <li>Vérifier les trois variantes de navigation dans le navigateur.</li>
+            <li>Utiliser un validateur HTML lors de futures modifications du menu.</li>
+            <li>Garder les contrôles d'accès admin dans une tâche séparée : un lien masqué ou affiché ne remplace jamais une autorisation serveur.</li>
+        </ul>
+        <div class="note"><strong>Conclusion :</strong> anomalie confirmée, gravité faible, correction recommandée, aucune conséquence réelle en production confirmée à la date du rapport.</div>
+        <p><strong>Fin du rapport — 10 pages.</strong></p>
+        <p class="page-number">Page 10 / 10</p>
+    </section>
+</body>
+</html>
