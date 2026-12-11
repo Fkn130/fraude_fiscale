@@ -1,6 +1,4 @@
-<?php
-session_start();
-?>
+
 <nav>
     <ul>
         <li><a href="index.php">Accueil</a></li>
