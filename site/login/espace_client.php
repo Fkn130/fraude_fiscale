@@ -1,7 +1,7 @@
 <?php
 include_once "../../script/bdd.php";
 
-// Accès réservé aux utilisateurs connectés
+/*Accès réservé aux utilisateurs connectés
 $id_client = (int) ($_SESSION['id'] ?? $_SESSION['id_utilisateur'] ?? 0);
 if ($id_client <= 0) {
     if (!empty($_POST['id_evenement'])) {
@@ -9,7 +9,7 @@ if ($id_client <= 0) {
     }
     header("Location: page_connexion.php");
     exit;
-}
+}*/
 
 // Annulation d'une inscription faite par le client
 if (($_POST['action'] ?? '') === 'supprimer' && !empty($_POST['id_evenement'])) {

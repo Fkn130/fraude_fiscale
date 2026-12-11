@@ -11,9 +11,8 @@ session_start();
         </button>
         <?php if (isset($_SESSION['is_admin']) && $_SESSION['is_admin'] === true): ?>
             <a href="admin.php">Administrateur</a></li>
-            <a href="ajout_event.php">Ajouter un événement</a>
-            <a href="deconnexion.php">Déconnexion Admin</a></li>
-        <?php elseif (isset($_SESSION['id'])): ?>
+            <a href="ajout_evenement.php">Ajouter un événement</a>
+        <?php if token exist (isset($_SESSION['id'])): ?>
             <li><a href="deconnexion.php">Déconnexion</a></li>
         <?php endif; ?>
     </ul>

@@ -5,11 +5,11 @@ require_once '../../script/bdd.php';
 // Vérification admin connecté
 $id_admin = $_SESSION['id'] ?? 1;
 
-//si admin non connecté redirection vers page connexion
+/*si admin non connecté redirection vers page connexion
 if (!isset($_SESSION['id']) || ($_SESSION['is_admin'] ?? false) !== true) {
     header('Location: page_connexion.php'); // page de connexion, pas admin.php
     exit();
-}
+}*/
 $errors = [];
 $msg = '';
 
