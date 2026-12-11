@@ -12,7 +12,7 @@
     --border: #e1e6e2;
     --primary: #192722;
     --primary-text: #ffffff;
-    --hover : #e9eeeb;
+    --hover: #e9eeeb;
 }
 
 [data-theme="dark"] {
@@ -25,6 +25,7 @@
     --primary-text: #192722;
     --hover: #2a3932;
 }
+
 /* 
     ---------------------------------------------------------------------------
                 STYLE GLOBAL
@@ -63,6 +64,46 @@ header {
 .logo {
     font-size: 25px;
     font-weight: 700;
+    color: var(--text);
+}
+
+nav {
+    width: 100%;
+    background: var(--primary);
+}
+
+nav ul {
+    min-height: 64px;
+    padding: 10px 4.8%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 8px;
+    color: var(--primary-text);
+    text-decoration: none;
+    transition: background 0.25s ease;
+}
+
+nav a:hover {
+    background: var(--hover);
+    color: var(--text);
+}
+
+nav .btn-theme {
+    background: transparent;
+    color: var(--primary-text);
+    border-color: var(--primary-text);
+}
+
+nav .btn-theme:hover {
+    background: var(--hover);
     color: var(--text);
 }
 
