@@ -5,12 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 include_once "../../script/bdd.php";
 
-// Si l'utilisateur vient de cliquer sur "S'inscrire" avant d'être connecté, on garde l'événement en mémoire
-if (!empty($_POST['id_evenement'])) {
-    $_SESSION['evenement_en_attente'] = (int) $_POST['id_evenement'];
-}
-
-// 1. Récupération de l'ID via la session ou via le cookie tokenJWT
+/*Accès réservé aux utilisateurs connectés
 $id_client = (int) ($_SESSION['id'] ?? $_SESSION['id_utilisateur'] ?? 0);
 
 if ($id_client <= 0 && !empty($_COOKIE['tokenJWT'])) {
@@ -42,7 +37,7 @@ if ($id_client <= 0 && !empty($_COOKIE['tokenJWT'])) {
 if ($id_client <= 0) {
     header("Location: page_connexion.php");
     exit;
-}
+}*/
 
 // 3. Annulation d'une inscription faite par le client
 if (($_POST['action'] ?? '') === 'supprimer' && !empty($_POST['id_evenement'])) {
