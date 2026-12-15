@@ -4,6 +4,7 @@
     ---------------------------------------------------------------------------  
 */
 
+
 :root {
     --bg: #ffffff;
     --surface: #f6f7f5;
@@ -13,6 +14,7 @@
     --primary: #192722;
     --primary-text: #ffffff;
     --hover: #e9eeeb;
+    --background-image: url("../images/background.jpeg");
 }
 
 [data-theme="dark"] {
@@ -24,6 +26,7 @@
     --primary: #dce9df;
     --primary-text: #192722;
     --hover: #2a3932;
+    --background-image: url("../images/background.jpeg");
 }
 
 /* 
@@ -40,7 +43,12 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: var(--background-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: var(--text);
     transition: background 0.3s ease, color 0.3s ease;
 }
