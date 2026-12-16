@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Thème Espace Client — Tournois Jeux Vidéo (Élégant & Sobre)
+   ========================================================================== */
+
+:root {
+    --bg-fond: #0d1017;
+    --bg-carte: #151a24;
+    --bg-carte-hover: #1a2130;
+    --bordure: rgba(148, 163, 184, 0.14);
+    --bordure-accent: rgba(129, 140, 248, 0.35);
+
+    --texte-principal: #f1f5f9;
+    --texte-secondaire: #94a3b8;
+
+    --accent-primaire: #818cf8;   /* Indigo doux */
+    --accent-secondaire: #38bdf8; /* Cyan discret */
+    --danger-texte: #fda4af;
+    --danger-bg: rgba(244, 63, 94, 0.10);
+    --danger-bordure: rgba(244, 63, 94, 0.32);
+
+    --rayon-lg: 14px;
+    --rayon-md: 10px;
+    --rayon-pill: 999px;
+    --transition: 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.espace-client-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-fond);
+    background-image:
+        radial-gradient(circle at 15% 0%, rgba(129, 140, 248, 0.11), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.08), transparent 40%);
+    color: var(--texte-principal);
+    line-height: 1.55;
+}
+
+.page-wrapper {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 36px 20px 64px;
+}
+
+/* En-tête de l'espace client */
+.espace-header {
+    margin-bottom: 24px;
+}
+
+.badge-tournoi {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-secondaire);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: var(--rayon-pill);
+    margin-bottom: 10px;
+}
+
+.espace-header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.sous-titre {
+    margin: 0;
+    color: var(--texte-secondaire);
+    font-size: 0.98rem;
+}
+
+/* Conteneur navigation */
+.nav-container {
+    margin-bottom: 32px;
+    padding: 12px 16px;
+    background: var(--bg-carte);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-md);
+}
+
+/* Section réservations */
+.section-reservations {
+    background: rgba(21, 26, 36, 0.65);
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon-lg);
+    padding: 26px;
+    backdrop-filter: blur(8px);
+}
+
+.section-entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.section-entete h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.compteur-inscriptions {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--texte-secondaire);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--bordure);
+    padding: 4px 12px;
+    border-radius: var(--rayon-pill);
+}
+
+/* Liste & cartes de tournoi */
+.liste-reservations {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.carte-reservation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 22px;
+    background: var(--bg-carte);
+    border: 1px solid var(--bordure);
+    border-left: 3px solid var(--accent-primaire);
+    border-radius: var(--rayon-md);
+    transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.carte-reservation:hover {
+    background: var(--bg-carte-hover);
+    border-color: var(--bordure-accent);
+    border-left-color: var(--accent-secondaire);
+    transform: translateY(-2px);
+}
+
+.tag-jeu {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-primaire);
+    margin-bottom: 4px;
+}
+
+.titre-evenement {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--texte-principal);
+}
+
+.date-evenement {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--texte-secondaire);
+}
+
+.label-meta {
+    color: var(--texte-principal);
+    font-weight: 500;
+}
+
+/* Bouton d'annulation sobre */
+.btn-annuler {
+    appearance: none;
+    cursor: pointer;
+    padding: 9px 15px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--danger-texte);
+    background: var(--danger-bg);
+    border: 1px solid var(--danger-bordure);
+    border-radius: var(--rayon-md);
+    white-space: nowrap;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.btn-annuler:hover {
+    background: rgba(244, 63, 94, 0.18);
+    border-color: rgba(244, 63, 94, 0.55);
+    color: #ffe4e6;
+}
+
+.btn-annuler:focus-visible {
+    outline: 2px solid var(--accent-secondaire);
+    outline-offset: 2px;
+}
+
+/* État vide */
+.etat-vide {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--texte-secondaire);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--bordure);
+    border-radius: var(--rayon-md);
+}
+
+.etat-vide p {
+    margin: 0;
+}
+
+/* Responsive mobile */
+@media (max-width: 640px) {
+    .carte-reservation {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actions-reservation,
+    .btn-annuler {
+        width: 100%;
+    }
+}

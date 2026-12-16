@@ -65,6 +65,7 @@ include_once "../../element/header.php";
 <body>
     <h1>Client</h1>
     <?php include_once "../../element/nav.php"; ?>
+    <link rel="stylesheet" href="../../css/espace_client.css">
     <br>
 
     <section id="historique-reservations">
