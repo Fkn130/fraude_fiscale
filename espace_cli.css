@@ -229,3 +229,31 @@ body.espace-client-page {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   Ajouts : navigation et formulaire
+   ========================================================================== */
+.nav-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+}
+
+.nav-container a {
+    color: var(--texte-secondaire);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: var(--rayon-md);
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-container a:hover {
+    color: var(--texte-principal);
+    background: rgba(129, 140, 248, 0.12);
+}
+
+.actions-reservation {
+    margin: 0;
+}
