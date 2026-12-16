@@ -7,8 +7,8 @@ if ($id_client <= 0) {
     if (!empty($_POST['id_evenement'])) {
         $_SESSION['evenement_en_attente'] = (int) $_POST['id_evenement'];
     }
-    header("Location: page_connexion.php");
-    exit;
+    /*header("Location: page_connexion.php");
+    exit;*/
 }
 
 // Annulation d'une inscription faite par le client
