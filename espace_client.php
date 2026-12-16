@@ -66,13 +66,9 @@ include_once "../../element/header.php";
 
 <body class="espace-client-page">
 <div class="page-wrapper">
-
     <header class="espace-header">
-        <span class="badge-tournoi">Tournois Jeux Vidéo</span>
         <h1>Espace client</h1>
-        <p class="sous-titre">Retrouvez et gérez vos inscriptions aux tournois.</p>
     </header>
-
     <div class="nav-container">
         <?php include_once "../../element/nav.php"; ?>
     </div>
