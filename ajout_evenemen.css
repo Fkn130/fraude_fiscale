@@ -1,7 +1,6 @@
 /* ==========================================================================
    Admin — Ajout d'événements (Tournois Jeux Vidéo) : thème émeraude & ambre
    ========================================================================== */
-
 :root {
     --bg-fond: #14323d;
     --bg-carte: #1d4552;
@@ -16,7 +15,6 @@
     --ambre: #fbbf24;
     --corail: #fb923c;
     --vert: #86efac;
-    --degrade: linear-gradient(90deg, var(--emeraude), var(--ambre));
 
     --rayon-lg: 18px;
     --rayon-md: 12px;
@@ -37,11 +35,13 @@ body {
     color-scheme: dark;
     background-color: var(--bg-fond);
     background-image:
-        radial-gradient(circle at 10% 0%, rgba(52, 211, 153, 0.45), transparent 45%),
-        radial-gradient(circle at 92% 12%, rgba(251, 191, 36, 0.30), transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(251, 146, 60, 0.22), transparent 50%);
+        url("../images/ajout_even.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     background-attachment: fixed;
 }
+
 
 .main-container {
     max-width: 880px;
@@ -56,7 +56,7 @@ body {
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    background: linear-gradient(90deg, #fff 0%, #6ee7b7 45%, var(--ambre) 100%);
+    background: linear-gradient(90deg, #aedddf 0%, #6ee7b7 45%, var(--ambre) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -100,7 +100,6 @@ body {
     background: rgba(74, 222, 128, 0.12);
     border: 1px solid rgba(74, 222, 128, 0.4);
 }
-.msg::before { content: "✅"; }
 
 @keyframes apparition {
     from { opacity: 0; transform: translateY(-8px); }
@@ -126,22 +125,6 @@ body {
     inset: 0 0 auto 0;
     height: 4px;
     background: var(--degrade);
-}
-
-.admin-form::after {
-    content: "Nouveau tournoi";
-    position: absolute;
-    top: 16px;
-    right: 20px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ambre);
-    background: rgba(251, 191, 36, 0.1);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    padding: 4px 12px;
-    border-radius: var(--rayon-pill);
 }
 
 .admin-form form {
@@ -173,8 +156,6 @@ body {
     border: 1px solid var(--bordure);
     border-radius: var(--rayon-md);
     outline: none;
-    transition: border-color var(--transition), box-shadow var(--transition),
-                background-color var(--transition);
 }
 
 .admin-form input::placeholder { color: rgba(190, 222, 216, 0.5); }
@@ -204,18 +185,11 @@ body {
     background-position: 0% 0%;
     border: 0;
     border-radius: var(--rayon-md);
-    box-shadow: 0 10px 28px rgba(52, 211, 153, 0.4);
     transition: transform var(--transition), box-shadow var(--transition),
                 background-position 0.4s ease;
 }
 
 .button-add::before { content: "＋  "; font-weight: 800; }
-
-.button-add:hover {
-    background-position: 100% 0%;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgba(251, 191, 36, 0.45);
-}
 
 .button-add:active { transform: translateY(0); }
 
@@ -266,10 +240,6 @@ body {
 .admin-table tbody td:first-child {
     font-weight: 600;
     color: var(--texte-principal);
-}
-
-.admin-table tbody td:first-child::before {
-    content: "🏆 ";
 }
 
 .admin-table tbody td:nth-child(2) {
