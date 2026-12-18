@@ -1,15 +1,15 @@
 <?php
 include_once "../../script/bdd.php";
 
-/* Accès réservé aux utilisateurs connectés
+// Accès réservé aux utilisateurs connectés
 $id_client = (int) ($_SESSION['id'] ?? $_SESSION['id_utilisateur'] ?? 0);
 if ($id_client <= 0) {
     if (!empty($_POST['id_evenement'])) {
         $_SESSION['evenement_en_attente'] = (int) $_POST['id_evenement'];
     }
-    header("Location: page_connexion.php");
-    exit;
-}*/
+    /*header("Location: page_connexion.php");
+    exit;*/
+}
 
 // Annulation d'une inscription faite par le client
 if (($_POST['action'] ?? '') === 'supprimer' && !empty($_POST['id_evenement'])) {
@@ -49,7 +49,7 @@ if ($id_evenement) {
     exit;
 }
 
-// Liste des inscriptions accepter par le client
+// Liste des inscriptions du client
 $sql = "SELECT e.id_evenement, e.even_jeux_video, e.date_heure_even
         FROM sinscire s
         JOIN Evenement e ON e.id_evenement = s.id_evenement
@@ -62,29 +62,54 @@ $reservations = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 
 include_once "../../element/header.php";
 ?>
-<body>
-    <h1>Client</h1>
-    <?php include_once "../../element/nav.php"; ?>
-    <br>
+<link rel="stylesheet" href="../../css/espace_client.css">
 
-    <section id="historique-reservations">
-        <h2>Mes inscriptions</h2>
+<body class="espace-client-page">
+<div class="page-wrapper">
+    <header class="espace-header">
+        <h1>Espace client</h1>
+    </header>
+    <div class="nav-container">
+        <?php include_once "../../element/nav.php"; ?>
+    </div>
+
+    <section class="section-reservations" id="historique-reservations">
+        <div class="section-entete">
+            <h2>Mes inscriptions</h2>
+            <span class="compteur-inscriptions">
+                <?= count($reservations) ?> inscription<?= count($reservations) > 1 ? 's' : '' ?>
+            </span>
+        </div>
+
         <?php if (!empty($reservations)): ?>
-            <?php foreach ($reservations as $res): ?>
-                <div class="carte-reservation">
-                    <strong>Événement :</strong> <?= htmlspecialchars($res["even_jeux_video"]) ?><br>
-                    <strong>Date :</strong> <?= htmlspecialchars($res["date_heure_even"]) ?><br>
-                    <form method="POST" action="espace_client.php"
-                          onsubmit="return confirm('Annuler cette inscription ?');">
-                        <input type="hidden" name="action" value="supprimer">
-                        <input type="hidden" name="id_evenement" value="<?= (int) $res['id_evenement'] ?>">
-                        <button type="submit">Annuler l'inscription</button>
-                    </form>
-                </div><hr>
-            <?php endforeach; ?>
+            <div class="liste-reservations">
+                <?php foreach ($reservations as $res): ?>
+                    <article class="carte-reservation">
+                        <div class="infos-reservation">
+                            <span class="tag-jeu">Tournoi</span>
+                            <h3 class="titre-evenement"><?= htmlspecialchars($res["even_jeux_video"]) ?></h3>
+                            <p class="date-evenement">
+                                <span class="label-meta">Date :</span>
+                                <?= htmlspecialchars($res["date_heure_even"]) ?>
+                            </p>
+                        </div>
+
+                        <form class="actions-reservation" method="POST" action="espace_client.php"
+                              onsubmit="return confirm('Annuler cette inscription ?');">
+                            <input type="hidden" name="action" value="supprimer">
+                            <input type="hidden" name="id_evenement" value="<?= (int) $res['id_evenement'] ?>">
+                            <button type="submit" class="btn-annuler">Annuler l'inscription</button>
+                        </form>
+                    </article>
+                <?php endforeach; ?>
+            </div>
         <?php else: ?>
-            <p>Vous n'avez aucune inscription enregistrée.</p>
+            <div class="etat-vide">
+                <p>Vous n'avez aucune inscription enregistrée.</p>
+            </div>
         <?php endif; ?>
     </section>
+
+</div>
 </body>
 </html>
