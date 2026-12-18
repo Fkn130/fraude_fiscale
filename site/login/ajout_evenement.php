@@ -82,7 +82,7 @@ if ($result) {
 <head>
   <meta charset="UTF-8" />
   <title>Admin - Ajouter Événements</title>
-  <link rel="stylesheet" href="../../css/ajout_evenemen.css">
+  <link rel="stylesheet" href="../../css/style.css">
   <link
 </head>
 <body>
